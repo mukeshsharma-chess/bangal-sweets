@@ -8,7 +8,7 @@
     "uriEnv": "MONGODB_TEST_URI"
   },
   "production": {
-    "database": "bangal-sweets-db-prod",
+    "database": "bhavana_sweets",
     "uriEnv": "MONGODB_URI"
   }
 }
