@@ -18,7 +18,13 @@ export default class fetchApi extends Api {
         });
     }
 
-    GetBhavanaNavigation() { return this.request(endpoints.Bhavana.storefront.navigation, { cache: "no-store" }); }
+    GetBhavanaNavigation() {
+        return this.request(
+            `${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.storefront.navigation}`,
+            { cache: "no-store" }
+        );
+    }
+    // GetBhavanaNavigation() { return this.request(endpoints.Bhavana.storefront.navigation, { cache: "no-store" }); }
     GetAdminUser(token) { return this.storefrontRequest(endpoints.AdminLogin.profile, "GET", undefined, token); }
     GetAdminUsers(token) { return this.storefrontRequest(endpoints.AdminLogin.users, "GET", undefined, token); }
     GetAdminOrders(page = 1, limit = 25, status = "all", token) {
@@ -27,7 +33,13 @@ export default class fetchApi extends Api {
     }
     GetAdminRevenueReport(token) { return this.storefrontRequest(endpoints.AdminReports.revenue, "GET", undefined, token); }
     SendContactMessage(data) { return this.storefrontRequest(endpoints.Contact.submit, "POST", data); }
-    GetBhavanaProducts() { return this.request(endpoints.Bhavana.storefront.products, { cache: "no-store" }); }
+    // GetBhavanaProducts() { return this.request(endpoints.Bhavana.storefront.products, { cache: "no-store" }); }
+    GetBhavanaProducts() {
+        return this.request(
+            `${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.storefront.products}`,
+            { cache: "no-store" }
+        );
+    }
     GetBhavanaBanners(category) {
         const query = category ? `?category=${encodeURIComponent(category)}` : "";
         return this.request(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.storefront.banners}${query}`, { cache: "no-store" });
