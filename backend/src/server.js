@@ -25,10 +25,12 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ message: 'Internal server error' });
 });
 
-const port = Number(process.env.PORT || 4000);
+const PORT = process.env.PORT || 4000;
 try {
   await database.authenticate();
-  app.listen(port, () => console.log(`Bhavana Sweets API listening on :${port}`));
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 } catch (error) {
   console.error('Database connection failed:', error.message);
   process.exitCode = 1;
