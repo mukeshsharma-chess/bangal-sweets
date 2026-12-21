@@ -10,8 +10,6 @@
 # production
 /build
 
-# config
-/config
 
 # vercel
 .vercel

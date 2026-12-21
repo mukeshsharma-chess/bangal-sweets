@@ -3,15 +3,23 @@ import { MongoClient } from "mongodb";
 import fs from "node:fs";
 import path from "node:path";
 
-const configPath = path.resolve(process.cwd(), "config/config.json");
-const mongoConfig = JSON.parse(fs.readFileSync(configPath, "utf8"));
-
 const globalMongo = globalThis;
 const clientKey = "__bhavanaMongoClientPromise";
 
+function getMongoConfig() {
+  const configPath = path.resolve(process.cwd(), "config/config.json");
+  try {
+    return JSON.parse(fs.readFileSync(configPath, "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return {};
+    throw error;
+  }
+}
+
 export function getMongoClient() {
   const environment = process.env.NODE_ENV || "development";
-  const uri = process.env.MONGODB_URI || process.env[mongoConfig[environment]?.uriEnv || "MONGODB_URI"];
+  const mongoConfig = getMongoConfig();
+  const uri = process.env[mongoConfig[environment]?.uriEnv || "MONGODB_URI"];
   if (!uri) {
     throw new Error("MONGODB_URI must be configured before using the database.");
   }
@@ -29,6 +37,7 @@ export function getMongoClient() {
 export async function getMongoDatabase() {
   const client = await getMongoClient();
   const environment = process.env.NODE_ENV || "development";
+  const mongoConfig = getMongoConfig();
   const databaseName = process.env.MONGODB_DB || mongoConfig[environment]?.database;
   return client.db(databaseName || undefined);
 }

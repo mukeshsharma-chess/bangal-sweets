@@ -1,0 +1,14 @@
+{
+  "development": {
+    "database": "bangal-sweets-db",
+    "uriEnv": "MONGODB_URI"
+  },
+  "test": {
+    "database": "bangal-sweets-db-test",
+    "uriEnv": "MONGODB_TEST_URI"
+  },
+  "production": {
+    "database": "bangal-sweets-db-prod",
+    "uriEnv": "MONGODB_URI"
+  }
+}
