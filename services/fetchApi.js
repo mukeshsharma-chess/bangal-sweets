@@ -18,13 +18,7 @@ export default class fetchApi extends Api {
         });
     }
 
-    GetBhavanaNavigation() {
-        return this.request(
-            `${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.storefront.navigation}`,
-            { cache: "no-store" }
-        );
-    }
-    // GetBhavanaNavigation() { return this.request(endpoints.Bhavana.storefront.navigation, { cache: "no-store" }); }
+    GetBhavanaNavigation() { return this.request(endpoints.Bhavana.storefront.navigation, { cache: "no-store" }); }
     GetAdminUser(token) { return this.storefrontRequest(endpoints.AdminLogin.profile, "GET", undefined, token); }
     GetAdminUsers(token) { return this.storefrontRequest(endpoints.AdminLogin.users, "GET", undefined, token); }
     GetAdminOrders(page = 1, limit = 25, status = "all", token) {
@@ -33,13 +27,7 @@ export default class fetchApi extends Api {
     }
     GetAdminRevenueReport(token) { return this.storefrontRequest(endpoints.AdminReports.revenue, "GET", undefined, token); }
     SendContactMessage(data) { return this.storefrontRequest(endpoints.Contact.submit, "POST", data); }
-    // GetBhavanaProducts() { return this.request(endpoints.Bhavana.storefront.products, { cache: "no-store" }); }
-    GetBhavanaProducts() {
-        return this.request(
-            `${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.storefront.products}`,
-            { cache: "no-store" }
-        );
-    }
+    GetBhavanaProducts() { return this.request(endpoints.Bhavana.storefront.products, { cache: "no-store" }); }
     GetBhavanaBanners(category) {
         const query = category ? `?category=${encodeURIComponent(category)}` : "";
         return this.request(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.storefront.banners}${query}`, { cache: "no-store" });
@@ -82,88 +70,7 @@ export default class fetchApi extends Api {
     SaveBhavanaAdminTestimonial(data, id) { return this.storefrontRequest(id ? endpoints.Bhavana.admin.testimonial(id) : endpoints.Bhavana.admin.testimonials, id ? "PUT" : "POST", data); }
     DeleteBhavanaAdminTestimonial(id) { return this.storefrontRequest(endpoints.Bhavana.admin.testimonial(id), "DELETE"); }
 
-    AddNewPuja(data) {
-        let url = this.buildUrl(endpoints.Pujas.puja, "full")
-        return this.fetchNormal(url, "POST", JSON.stringify(data)).then(response => response)
-    }
-
-    GetAllPuja(data) {
-        let url = this.buildUrl(endpoints.Pujas.puja, "full")
-        return this.fetch(url, "GET", null, data).then(response => response)
-    }
-
-    GetAllWebPuja(data) {
-        let url = this.buildUrl(endpoints.Web.puja, "full")
-        return this.fetch(url, "GET", null, data).then(response => response)
-    }
-
-    GetPujaDetails(data) {
-        let url = this.buildUrl(endpoints.Pujas.puja, "full")
-        return this.fetchParams(url, "GET", null, `/${data}`).then(response => response)
-    }
-
-    GetPujaBySlug(data) {
-        let url = this.buildUrl(endpoints.Web.puja, "full")
-        return this.fetchParams(url, "GET", null, `/${data}`).then(response => response)
-    }
-
-    UpdetePuja(data) {
-        let url = this.buildUrl(endpoints.Pujas.puja, "full")
-        if (data.id) {
-            return this.fetchParams(url, "PUT", JSON.stringify(data), `/${data.id}`).then(response => response)
-        }
-    }
-
-    DeletePuja(data) {
-        let url = this.buildUrl(endpoints.Pujas.puja, "full")
-        if (data.id) {
-            return this.fetchParams(url, "DELETE", null, `/${data.id}`).then(response => response)
-        }
-    }
-
-    AddNewChadhava(data) {
-        let url = this.buildUrl(endpoints.Chadhava.chadhava, "full")
-        return this.fetchNormal(url, "POST", JSON.stringify(data)).then(response => response)
-    }
-
-    GetAllChadhava(data) {
-        let url = this.buildUrl(endpoints.Chadhava.chadhava, "full")
-        return this.fetch(url, "GET", null, data).then(response => response)
-    }
-
-    GetAllWebChadhava(data) {
-        let url = this.buildUrl(endpoints.Web.chadhava, "full")
-        return this.fetch(url, "GET", null, data).then(response => response)
-    }
-
-    GetChadhavaWebDetails(data) {
-        let url = this.buildUrl(endpoints.Web.chadhava, "full")
-        return this.fetchParams(url, "GET", null, `/${data}`).then(response => response)
-    }
-
-    GetChadhavaDetails(data) {
-        let url = this.buildUrl(endpoints.Chadhava.chadhava, "full")
-        return this.fetchParams(url, "GET", null, `/${data}`).then(response => response)
-    }
-
-    UpdeteChadhava(data) {
-        let url = this.buildUrl(endpoints.Chadhava.chadhava, "full")
-        if (data.id) {
-            return this.fetchParams(url, "PUT", JSON.stringify(data), `/${data.id}`).then(response => response)
-        }
-    }
-
-    DeleteChadhava(data) {
-        let url = this.buildUrl(endpoints.Chadhava.chadhava, "full")
-        if (data.id) {
-            return this.fetchParams(url, "DELETE", null, `/${data.id}`).then(response => response)
-        }
-    }
-
-    GetAllHome(data) {
-        let url = this.buildUrl(endpoints.Home.home, "full")
-        return this.fetch(url, "GET", null, data).then(response => response)
-    }
+    
 
     
     AddNewCart(data) {
@@ -183,34 +90,7 @@ export default class fetchApi extends Api {
         }
     }
 
-    AddNewOffering(data) {
-        let url = this.buildUrl(endpoints.Offerings.offering, "full")
-        return this.fetchNormal(url, "POST", JSON.stringify(data)).then(response => response)
-    }
-
-    GetAllOffering(data) {
-        let url = this.buildUrl(endpoints.Offerings.offering, "full")
-        return this.fetch(url, "GET", null, data).then(response => response)
-    }
-
-    GetOfferingDetails(data) {
-        let url = this.buildUrl(endpoints.Offerings.offering, "full")
-        return this.fetchParams(url, "GET", null, `/${data}`).then(response => response)
-    }
-
-    UpdeteOffering(data) {
-        let url = this.buildUrl(endpoints.Offerings.offering, "full")
-        if (data.id) {
-            return this.fetchParams(url, "PUT", JSON.stringify(data), `/${data.id}`).then(response => response)
-        }
-    }
-
-    DeleteOffering(data) {
-        let url = this.buildUrl(endpoints.Offerings.offering, "full")
-        if (data.id) {
-            return this.fetchParams(url, "DELETE", null, `/${data.id}`).then(response => response)
-        }
-    }
+    
 
     AddNewFaqs(data) {
         let url = this.buildUrl(endpoints.Faqs.faq, "full")
@@ -240,33 +120,6 @@ export default class fetchApi extends Api {
     }
 
 
-    GetAllPackage(data) {
-        let url = this.buildUrl(endpoints.Packages.package, "full")
-        return this.fetch(url, "GET", null, data).then(response => response)
-    }
-
-    AddNewPackage(data) {
-        let url = this.buildUrl(endpoints.Packages.package, "full")
-        return this.fetchNormal(url, "POST", JSON.stringify(data)).then(response => response)
-    }
-
-    GetPackageDetails(data) {
-        let url = this.buildUrl(endpoints.Packages.package, "full")
-        return this.fetchParams(url, "GET", null, `/${data}`).then(response => response)
-    }
-
-    UpdetePackage(data) {
-        console.log("UpdetePackage", data);
-        let url = this.buildUrl(endpoints.Packages.package, "full")
-        return this.fetchNormal(url, "PUT", JSON.stringify(data), `/${data.id}`).then(response => response)
-    }
-
-    DeletePackage(data) {
-        let url = this.buildUrl(endpoints.Packages.package, "full")
-        if (data.id) {
-            return this.fetchParams(url, "DELETE", null, `/${data.id}`).then(response => response)
-        }
-    }
 
     GetAllUserDetail(data) {
         let url = this.buildUrl(endpoints.UserDetail.userdetail, "full")
