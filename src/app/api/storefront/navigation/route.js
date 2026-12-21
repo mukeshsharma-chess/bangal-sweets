@@ -1,13 +1,12 @@
 import { NextResponse } from 'next/server';
 import { getAllLiveProducts } from '@/bhavana/lib/live-catalog';
+import { backendApiUrl } from '@/bhavana/lib/backend-api';
 
 export const dynamic = 'force-dynamic';
 
-const BACKEND_URL = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL || 'http://localhost:4000').replace(/\/$/, '');
-
 async function getCategories(type) {
   try {
-    const response = await fetch(`${BACKEND_URL}/api/${type}/categories`, { cache: 'no-store' });
+    const response = await fetch(backendApiUrl(`${type}/categories`), { cache: 'no-store' });
     if (!response.ok) return [];
     const result = await response.json();
     return Array.isArray(result.data) ? result.data : [];

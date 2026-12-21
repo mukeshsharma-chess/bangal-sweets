@@ -1,4 +1,4 @@
-const BACKEND_URL = (process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL || "http://localhost:4000").replace(/\/$/, "");
+import { backendApiUrl } from "@/bhavana/lib/backend-api";
 
 function normalizeProduct(product, type) {
   const category = type === "sweets" ? "Sweets" : "Namkeen";
@@ -18,7 +18,7 @@ function normalizeProduct(product, type) {
 
 export async function getLiveProducts(type) {
   try {
-    const response = await fetch(`${BACKEND_URL}/api/${type}`, { cache: "no-store" });
+    const response = await fetch(backendApiUrl(type), { cache: "no-store" });
     if (!response.ok) return [];
     const result = await response.json();
     return (Array.isArray(result.data) ? result.data : []).map((product) => normalizeProduct(product, type));
@@ -36,7 +36,7 @@ export async function getLiveProductBySlug(slug) {
   const encodedSlug = encodeURIComponent(slug);
   const results = await Promise.all(["sweets", "namkeen"].map(async (type) => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/${type}/${encodedSlug}`, { cache: "no-store" });
+      const response = await fetch(backendApiUrl(`${type}/${encodedSlug}`), { cache: "no-store" });
       if (!response.ok) return null;
       const result = await response.json();
       return result.data ? normalizeProduct(result.data, type) : null;
