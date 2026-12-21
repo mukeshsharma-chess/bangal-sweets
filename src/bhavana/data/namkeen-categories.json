@@ -1,0 +1,9 @@
+{
+  "intro": "Explore the namkeen available at Bhavana Sweets.",
+  "moreLabel": "Browse category",
+  "categories": [
+    { "name": "Manwaar", "slug": "manwaar", "productArt": "mix", "items": [] }
+  ],
+  "featuredLabel": "Featured namkeen",
+  "featuredLinkLabel": "Explore namkeen"
+}

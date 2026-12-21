@@ -1,0 +1,12 @@
+{
+  "intro": "Explore the sweets available at Bhavana Sweets.",
+  "moreLabel": "Browse category",
+  "categories": [
+    { "name": "Baklawa", "slug": "baklawa", "productArt": "barfi", "items": [] },
+    { "name": "Mawa", "slug": "mawa", "productArt": "round", "items": [] },
+    { "name": "Desi Ghee", "slug": "desi-ghee", "productArt": "ghee", "items": [] },
+    { "name": "Dry Fruits", "slug": "dry-fruits", "productArt": "dryfruit", "items": [] }
+  ],
+  "featuredLabel": "Featured sweet",
+  "featuredLinkLabel": "Explore sweets"
+}

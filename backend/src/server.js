@@ -1,0 +1,35 @@
+import dotenv from 'dotenv';
+dotenv.config({ path: new URL('../../.env', import.meta.url) });
+import express from 'express';
+import cors from 'cors';
+import database from './config/database.js';
+import healthRouter from './routes/health.js';
+import faqsRouter from './routes/faqs.js';
+import offeringsRouter from './routes/offerings.js';
+import sweetsRouter from './routes/sweets.js';
+import namkeenRouter from './routes/namkeen.js';
+import bannersRouter from './routes/banners.js';
+
+const app = express();
+app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:3000' }));
+app.use(express.json({ limit: '2mb' }));
+app.use('/api/health', healthRouter);
+app.use('/api/faqs', faqsRouter);
+app.use('/api/offerings', offeringsRouter);
+app.use('/api/sweets', sweetsRouter);
+app.use('/api/namkeen', namkeenRouter);
+app.use('/api/banners', bannersRouter);
+
+app.use((err, _req, res, _next) => {
+  console.error(err);
+  res.status(500).json({ message: 'Internal server error' });
+});
+
+const port = Number(process.env.PORT || 4000);
+try {
+  await database.authenticate();
+  app.listen(port, () => console.log(`Bhavana Sweets API listening on :${port}`));
+} catch (error) {
+  console.error('Database connection failed:', error.message);
+  process.exitCode = 1;
+}
