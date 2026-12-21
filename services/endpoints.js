@@ -64,7 +64,7 @@ export const endpoints = {
     },
 
     Bhavana: {
-        backendUrl: (process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:4000").replace(/\/$/, ""),
+        backendUrl: (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000").replace(/\/$/, ""),
         storefront: {
             navigation: "/api/storefront/navigation",
             products: "/api/storefront/products",
