@@ -74,7 +74,7 @@ export default function AdminUsersPage() {
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-amber-700">Access management</p>
             <h1 className="mt-1 text-3xl font-bold text-gray-900">CMS users</h1>
-            <p className="mt-2 text-sm text-gray-600">Administrator accounts with access to the Bhavana CMS.</p>
+            <p className="mt-2 text-sm text-gray-600">Administrator accounts with access to the Bangal CMS.</p>
           </div>
           <div className="flex flex-wrap gap-2 self-start sm:self-auto">
             <button type="button" onClick={loadUsers} disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60">

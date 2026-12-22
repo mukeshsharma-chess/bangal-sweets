@@ -76,7 +76,7 @@ export default function ProductReviews({ product, reviews: initialReviews = [] }
 
   return <section className="product-reviews section-wrap" aria-labelledby="product-reviews-heading">
     <div className="product-reviews-heading">
-      <div><p className="product-kicker">YOUR BHAVANA EXPERIENCE</p><h2 id="product-reviews-heading">Ratings &amp; <em>reviews</em></h2></div>
+      <div><p className="product-kicker">YOUR BANGAL EXPERIENCE</p><h2 id="product-reviews-heading">Ratings &amp; <em>reviews</em></h2></div>
       {averageRating && <div className="product-review-summary"><b>{averageRating}</b><span className="product-review-stars">{reviewStars(Math.round(Number(averageRating)))}</span><small>{ratedReviews.length} {ratedReviews.length === 1 ? 'rating' : 'ratings'}</small></div>}
     </div>
 

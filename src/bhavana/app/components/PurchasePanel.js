@@ -111,7 +111,7 @@ export default function PurchasePanel({ product }) {
         key: result.keyId,
         amount: result.order.amount,
         currency: result.order.currency,
-        name: 'Bhavana Sweets & Namakeen',
+        name: 'Bangal Sweets & Namakeen',
         description: `${product.name} · ${selectedPacking.label} × ${quantity}`,
         order_id: result.order.id,
         prefill: { name: customerAuth.user.name, contact: customerAuth.user.phone },

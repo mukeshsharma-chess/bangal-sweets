@@ -8,8 +8,8 @@ import { getLiveProducts } from '../../lib/live-catalog';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'All Sweets | Bhavana Sweets & Namakeen',
-  description: 'Browse the current sweets available at Bhavana Sweets.',
+  title: 'All Sweets | Bangal Sweets & Namakeen',
+  description: 'Browse the current sweets available at Bangal Sweets.',
 };
 
 export default async function AllSweetsPage() {

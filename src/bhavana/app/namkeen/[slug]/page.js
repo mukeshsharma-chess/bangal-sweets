@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const category = getNamkeenCategory(slug);
-  return { title: category ? `${category.name} Namkeen | Bhavana Sweets & Namakeen` : 'Namkeen | Bhavana Sweets & Namakeen' };
+  return { title: category ? `${category.name} Namkeen | Bangal Sweets & Namakeen` : 'Namkeen | Bangal Sweets & Namakeen' };
 }
 
 export default async function NamkeenCategoryPage({ params }) {

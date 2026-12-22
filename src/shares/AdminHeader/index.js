@@ -11,15 +11,15 @@ export default function Header({setOpen, open, user, token, handleLogout}) {
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo + Org Name */}
         <div className="flex items-center space-x-2">
-          <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full border border-[#e5b13f] bg-[#f6f0e5] font-serif text-2xl font-bold text-[#a5281d]">B</span>
-          <span className="font-serif text-lg font-semibold leading-tight text-[#3c3025]">Bhavana<small className="block font-sans text-[10px] font-medium tracking-[0.12em] text-[#82776b]">SWEETS &amp; NAMAKEEN · CMS</small></span>
+          <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full border border-[#e5b13f] bg-[#f6f0e5] font-serif text-2xl font-bold text-[#8f3b5f]">B</span>
+          <span className="font-serif text-lg font-semibold leading-tight text-[#3c3025]">Bangal<small className="block font-sans text-[10px] font-medium tracking-[0.12em] text-[#82776b]">SWEETS &amp; NAMAKEEN · CMS</small></span>
         </div>
 
         {/* Login or User Dropdown */}
         {!token ? (
           <Link
             href="/admin/login"
-            className="bg-[#a5281d] text-white px-4 py-2 rounded-lg shadow-sm hover:bg-[#842016] transition"
+            className="bg-[#8f3b5f] text-white px-4 py-2 rounded-lg shadow-sm hover:bg-[#63243f] transition"
           >
             Login
           </Link>
@@ -28,7 +28,7 @@ export default function Header({setOpen, open, user, token, handleLogout}) {
             {/* Username Button */}
             <button
               onClick={() => setOpen((prev) => !prev)}
-              className="flex items-center gap-2 bg-[#a5281d] text-white px-4 py-2 rounded-lg shadow-sm hover:bg-[#842016] transition cursor-pointer"
+              className="flex items-center gap-2 bg-[#8f3b5f] text-white px-4 py-2 rounded-lg shadow-sm hover:bg-[#63243f] transition cursor-pointer"
             >
               <span>{user?.name || "User"}</span>
               <svg

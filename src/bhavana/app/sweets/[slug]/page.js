@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const category = getSweetCategory(slug);
-  return { title: category ? `${category.name} | Bhavana Sweets & Namakeen` : 'Sweets | Bhavana Sweets & Namakeen' };
+  return { title: category ? `${category.name} | Bangal Sweets & Namakeen` : 'Sweets | Bangal Sweets & Namakeen' };
 }
 
 export default async function SweetCategoryPage({ params }) {

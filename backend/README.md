@@ -1,4 +1,4 @@
-# Bhavana Sweets API starter
+# Bangal Sweets API starter
 
 This is an independent API service. It exposes `GET /api/health` and CMS CRUD endpoints for FAQs and offerings, backed by MongoDB. The root application's existing Next.js routes remain in place and keep their URLs and payload shapes.
 

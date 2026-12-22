@@ -8,8 +8,8 @@ import { getLiveProducts } from '../../lib/live-catalog';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'All Namkeen | Bhavana Sweets & Namakeen',
-  description: 'Browse the current namkeen available at Bhavana Sweets.',
+  title: 'All Namkeen | Bangal Sweets & Namakeen',
+  description: 'Browse the current namkeen available at Bangal Sweets.',
 };
 
 export default async function AllNamkeenPage() {

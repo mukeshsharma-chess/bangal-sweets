@@ -69,7 +69,7 @@ export default function SiteHeader({ activePage }) {
     <>
       <div className="announcement"><span>GOOD THINGS ARE MADE TO BE SHARED</span><span className="announcement-location">NERUL, NAVI MUMBAI <i>✳</i></span></div>
       <header className="site-header">
-        <Link className="wordmark" href="/#home" aria-label="Bhavana Sweets home"><span className="wordmark-stamp">B</span><span className="wordmark-text">BHAVANA<small>SWEETS &amp; NAMAKEEN</small></span></Link>
+        <Link className="wordmark" href="/#home" aria-label="Bangal Sweets home"><span className="wordmark-stamp">ব</span><span className="wordmark-text">BANGAL<small>SWEETS &amp; NAMAKEEN</small></span></Link>
         <nav id="primary-navigation" className={`main-nav${mobileMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation" onClick={(event) => { if (event.target.closest('a')) setMobileMenuOpen(false); }}><Link href="/#home">Home</Link><NavMegaMenu menu={sweetMenuData} featuredProduct={liveFeaturedSweet} products={catalogProducts} kind="sweet"/><NavMegaMenu menu={namkeenMenuData} featuredProduct={liveFeaturedNamkeen} products={catalogProducts} kind="namkeen"/><Link className={activePage === 'about' ? 'active' : ''} href="/about">About us</Link></nav>
         <div className="header-tools">{auth?.user ? <div className="account-menu-wrap" ref={accountMenuRef}>
             <button className={`account-menu-trigger${accountOpen ? ' is-open' : ''}`} type="button" aria-haspopup="menu" aria-expanded={accountOpen} onClick={() => setAccountOpen((open) => !open)}>

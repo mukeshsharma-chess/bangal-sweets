@@ -21,7 +21,7 @@ const Sidebar = () => {
         {/* Sidebar Header */}
         <div className="flex items-center justify-between p-4 border-b border-[#60764f]">
           <span className={`font-serif font-bold text-lg tracking-wide ${!open && "hidden"}`}>
-            Bhavana CMS
+            Bangal CMS
           </span>
           <button onClick={() => setOpen(!open)}>
             {open ? <X size={20} /> : <Menu size={20} />}

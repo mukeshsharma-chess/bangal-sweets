@@ -1,8 +1,8 @@
-# Bhavana Sweets & Namakeen
+# Bangal Sweets & Namakeen
 
-The public storefront now uses the Bhavana Sweets & Namakeen frontend at the site root. Its pages are `/`, `/about`, `/contact`, `/products/[slug]`, `/sweets/[slug]`, and `/namkeen/[slug]`.
+The public storefront now uses the Bangal Sweets & Namakeen frontend at the site root. Its pages are `/`, `/about`, `/contact`, `/products/[slug]`, `/sweets/[slug]`, and `/namkeen/[slug]`.
 
-The Bhavana admin panel and API routes are under `src/app/admin` and `src/app/api`. The Redux/Saga setup, shared helpers, models, and integrations remain in place. The storefront uses the local catalog files in `src/bhavana/data` as fallback data and loads sweets and namkeen from the backend API when it is available. CMS products appear in category listings, navigation, the home page, and product detail pages.
+The Bangal admin panel and API routes are under `src/app/admin` and `src/app/api`. The Redux/Saga setup, shared helpers, models, and integrations remain in place. The storefront uses the local catalog files in `src/bhavana/data` as fallback data and loads sweets and namkeen from the backend API when it is available. CMS products appear in category listings, navigation, the home page, and product detail pages.
 
 ## Run the app
 

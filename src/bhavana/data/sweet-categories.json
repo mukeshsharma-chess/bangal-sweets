@@ -1,5 +1,5 @@
 {
-  "intro": "Explore the sweets available at Bhavana Sweets.",
+  "intro": "Explore the sweets available at Bangal Sweets.",
   "moreLabel": "Browse category",
   "categories": [
     { "name": "Baklawa", "slug": "baklawa", "productArt": "barfi", "items": [] },

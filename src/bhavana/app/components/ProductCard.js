@@ -29,7 +29,7 @@ export default function ProductCard({ product, compact = false, removeWishlistOn
     <article className={`product-card${compact ? ' compact-product-card' : ''}`}>
       <div className={`product-art art-${product.art}`}>
         <Link href={`/products/${product.slug}`} className="product-art-link" aria-label={`View ${product.name}`}>
-          {product.imageUrl ? <img src={product.imageUrl} alt={product.name} className="product-card-photo" /> : <><span className="product-plate"><i>✺ ✿ ◆</i></span><span className="product-art-label">BHAVANA</span></>}
+          {product.imageUrl ? <img src={product.imageUrl} alt={product.name} className="product-card-photo" /> : <><span className="product-plate"><i>✺ ✿ ◆</i></span><span className="product-art-label">BANGAL</span></>}
         </Link>
         <button type="button" className={`product-wishlist${saved ? ' is-saved' : ''}`} aria-label={saved ? `Remove ${product.name} from wishlist` : auth?.token ? `Add ${product.name} to wishlist` : `Sign in to add ${product.name} to wishlist`} aria-pressed={saved} onClick={() => auth?.token ? toggleWishlist(product) : setShowAuth(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z" /></svg></button>
       </div>

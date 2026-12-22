@@ -68,7 +68,7 @@ export default function AccountPage() {
   return <>
     <SiteHeader activePage="account" />
     <main className="account-page section-wrap">
-      <div className="cart-page-heading"><div><p className="product-kicker">YOUR BHAVANA ACCOUNT</p><h1>Your <em>account.</em></h1><p>Profile details and order history in one place.</p></div></div>
+      <div className="cart-page-heading"><div><p className="product-kicker">YOUR BANGAL ACCOUNT</p><h1>Your <em>account.</em></h1><p>Profile details and order history in one place.</p></div></div>
       {!ready ? <div className="cart-empty"><p>Loading account…</p></div> : !auth?.token ? <section className="cart-empty"><span>♙</span><h2>Sign in to see your account</h2><p>Use your mobile number to view your profile and orders.</p><button className="cart-continue-button" type="button" onClick={() => setShowAuth(true)}>Sign in with mobile</button></section> : <div className="account-layout">
         <section className="account-profile" id="profile"><p className="cart-summary-kicker">PROFILE</p><form onSubmit={saveProfile}><label>Full name<input value={name} onChange={(event) => setName(event.target.value)} required minLength={2} maxLength={80} /></label><label>Mobile number<input value={profile?.phone || auth.user.phone || ''} readOnly /></label><button className="cart-checkout-button" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button></form>{message && <p className="account-message" aria-live="polite">{message}</p>}</section>
         <section className="account-orders" id="orders"><div className="account-orders-heading"><div><p className="cart-summary-kicker">YOUR PURCHASES</p><h2>Order history</h2></div><span>{totalOrders} {totalOrders === 1 ? 'order' : 'orders'}</span></div>

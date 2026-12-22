@@ -47,13 +47,13 @@ const Registration = () => {
     })
   };
 
-  const fieldClass = (field) => `mt-1.5 w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-[#a5281d] focus:ring-2 focus:ring-[#a5281d]/15 ${errors[field] ? "border-red-500" : "border-[#e8dfd1]"}`;
+  const fieldClass = (field) => `mt-1.5 w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-[#8f3b5f] focus:ring-2 focus:ring-[#8f3b5f]/15 ${errors[field] ? "border-red-500" : "border-[#e8dfd1]"}`;
 
   return (
     <main className="flex min-h-[calc(100vh-64px)] w-full items-center justify-center px-4 py-5 sm:px-8 sm:py-7">
       <div className="w-full max-w-xl rounded-2xl border border-[#e8dfd1] bg-white p-5 shadow-lg sm:p-7">
         <h2 className="mb-1 text-center text-2xl font-bold text-[#3c3025] sm:text-3xl">Create your account</h2>
-        <p className="mb-5 text-center text-sm text-[#82776b]">Register to access the Bhavana CMS.</p>
+        <p className="mb-5 text-center text-sm text-[#82776b]">Register to access the Bangal CMS.</p>
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <label className="block text-sm font-semibold text-[#625647]">
             Full name
@@ -93,8 +93,8 @@ const Registration = () => {
             <span className="mt-1 block text-xs font-normal text-[#82776b]">Required only when setting up the first superadmin. Configure it as ADMIN_BOOTSTRAP_SECRET in the root .env file.</span>
           </label>}
           {errors.submit && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">{errors.submit}</p>}
-          <button type="submit" className="w-full rounded-lg bg-[#a5281d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#842016]">Register</button>
-          <p className="text-center text-sm text-gray-600">Already have an account? <Link href="/admin/login" className="font-semibold text-[#a5281d] hover:underline">Login</Link></p>
+          <button type="submit" className="w-full rounded-lg bg-[#8f3b5f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#63243f]">Register</button>
+          <p className="text-center text-sm text-gray-600">Already have an account? <Link href="/admin/login" className="font-semibold text-[#8f3b5f] hover:underline">Login</Link></p>
         </form>
       </div>
     </main>

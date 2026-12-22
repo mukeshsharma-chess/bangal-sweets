@@ -58,7 +58,7 @@ export default function ContactForm() {
     <section className="contact-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="contact-confirm-title">
       <button type="button" className="contact-confirm-close" onClick={() => setConfirmationOpen(false)} aria-label="Close confirmation"><X size={19} /></button>
       <span className="contact-confirm-icon"><Check size={25} strokeWidth={2.5} /></span>
-      <p className="contact-confirm-brand">BHAVANA · SWEETS &amp; NAMAKEEN</p>
+      <p className="contact-confirm-brand">BANGAL · SWEETS &amp; NAMAKEEN</p>
       <h2 id="contact-confirm-title">Your message is delivered</h2>
       <p>Thank you for connecting with us. We’ve received your enquiry and will reach out to you soon.</p>
       <button type="button" className="contact-confirm-action" onClick={() => setConfirmationOpen(false)}>Continue</button>

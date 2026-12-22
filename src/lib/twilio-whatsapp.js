@@ -25,7 +25,7 @@ export async function sendOrderConfirmationWhatsApp(order) {
     to,
     ...(contentSid
       ? { contentSid, contentVariables: JSON.stringify({ "1": order.customerName || "there", "2": orderNumber, "3": total, "4": itemSummary }) }
-      : { body: `Hi ${order.customerName || "there"}, your Bhavana Sweets order ${orderNumber} is confirmed. Total paid: ${total}. Items: ${itemSummary}. Thank you for ordering with us.` }),
+      : { body: `Hi ${order.customerName || "there"}, your Bangal Sweets order ${orderNumber} is confirmed. Total paid: ${total}. Items: ${itemSummary}. Thank you for ordering with us.` }),
   };
   return client.messages.create(messageOptions);
 }

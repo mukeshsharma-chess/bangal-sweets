@@ -23,7 +23,7 @@ export default async function Home() {
         <div className="hero-copy">
           <div className="kicker"><span></span> A LITTLE TASTE OF HAPPINESS</div>
           <h1>Made for<br />the <em>sweet</em><br />moments.</h1>
-          <p>From a treat for yourself to something special for the whole family, there’s always a reason to bring home a little Bhavana.</p>
+          <p>From a treat for yourself to something special for the whole family, there’s always a reason to bring home a little Bangal.</p>
           <div className="hero-buttons">
             <a className="primary-button" href="#categories">Explore our treats <span>↗</span></a>
             <a className="underlined-link" href="#visit">Find our shop <span>↓</span></a>
@@ -40,7 +40,7 @@ export default async function Home() {
               <span className="bite bite-barfi">✦</span><span className="bite bite-ladoo second">✺</span><span className="bite bite-peda second">✿</span>
               <span className="bite bite-kaju second">◆</span><span className="bite bite-barfi second">✦</span><span className="bite bite-peda third">✿</span>
             </div></div>
-            <div className="box-band"><span>BHAVANA</span><small>MADE WITH LOVE</small></div>
+            <div className="box-band"><span>BANGAL</span><small>MADE WITH LOVE</small></div>
           </div>
           <span className="hero-flower flower-one">✿</span><span className="hero-flower flower-two">✳</span>
           <span className="hero-leaf">❧</span>
@@ -64,13 +64,13 @@ export default async function Home() {
 
       <section className="more-sweets" id="sweets">
         <div className="more-sweets-inner section-wrap">
-          <div className="catalog-heading"><div className="kicker"><span></span> A LITTLE MORE TO LOVE</div><h2>Sweets <em>&amp; more.</em></h2><div className="heading-ornament">◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇</div><p>Explore the sweet and savoury side of Bhavana. Our selection may vary through the day.</p></div>
+          <div className="catalog-heading"><div className="kicker"><span></span> A LITTLE MORE TO LOVE</div><h2>Sweets <em>&amp; more.</em></h2><div className="heading-ornament">◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇</div><p>Explore the sweet and savoury side of Bangal. Our selection may vary through the day.</p></div>
           {moreSweets.length ? <div className="more-grid">{moreSweets.map((product) => <ProductCard product={product} compact key={product.slug} />)}</div> : <p className="category-empty">No products are available yet.</p>}
         </div>
       </section>
 
       {featuredProduct && <section className="featured-treat">
-        <div className="featured-inner section-wrap"><div className={`feature-visual product-image-${featuredProduct.art}`} aria-hidden="true">{featuredProduct.imageUrl ? <img className="spotlight-product-photo" src={featuredProduct.imageUrl} alt="" /> : <><div className="feature-slab"><span>BHAVANA</span><b>✳</b><i>SHARE THE JOY</i></div><span className="feature-flower">✿</span></>}</div><div className="feature-copy"><div className="kicker"><span></span> A LITTLE SPOTLIGHT</div><h2>{featuredProduct.name}<br /><em>made to share.</em></h2><p>{featuredProduct.shortDescription}</p><div className="feature-facts"><div><b>01</b><span>Choose a favourite</span></div><div><b>02</b><span>Pick a little variety</span></div><div><b>03</b><span>Share the moment</span></div></div><Link className="primary-button" href={`/products/${featuredProduct.slug}`}>View product <span>↗</span></Link></div></div>
+        <div className="featured-inner section-wrap"><div className={`feature-visual product-image-${featuredProduct.art}`} aria-hidden="true">{featuredProduct.imageUrl ? <img className="spotlight-product-photo" src={featuredProduct.imageUrl} alt="" /> : <><div className="feature-slab"><span>BANGAL</span><b>✳</b><i>SHARE THE JOY</i></div><span className="feature-flower">✿</span></>}</div><div className="feature-copy"><div className="kicker"><span></span> A LITTLE SPOTLIGHT</div><h2>{featuredProduct.name}<br /><em>made to share.</em></h2><p>{featuredProduct.shortDescription}</p><div className="feature-facts"><div><b>01</b><span>Choose a favourite</span></div><div><b>02</b><span>Pick a little variety</span></div><div><b>03</b><span>Share the moment</span></div></div><Link className="primary-button" href={`/products/${featuredProduct.slug}`}>View product <span>↗</span></Link></div></div>
       </section>}
 
       <section className="choose section-wrap"><div className="catalog-heading"><div className="kicker"><span></span> TWO SIDES OF A GOOD TIME</div><h2>Sweet or <em>savoury?</em></h2><div className="heading-ornament">◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇</div><p>Explore the products currently listed in each collection.</p></div><div className="choose-grid">
@@ -86,7 +86,7 @@ export default async function Home() {
         })}
       </div></section>
 
-      {testimonials.length > 0 && <section className="moments"><div className="section-wrap"><div className="catalog-heading"><div className="kicker"><span></span> CUSTOMER REVIEWS</div><h2>Happiness goes<br /><em>around.</em></h2><div className="heading-ornament">◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇</div><p>Kind words from Bhavana customers.</p></div><div className="moment-grid">{testimonials.map((review) => <article className="testimonial-card" key={review.id}>
+      {testimonials.length > 0 && <section className="moments"><div className="section-wrap"><div className="catalog-heading"><div className="kicker"><span></span> CUSTOMER REVIEWS</div><h2>Happiness goes<br /><em>around.</em></h2><div className="heading-ornament">◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇</div><p>Kind words from Bangal customers.</p></div><div className="moment-grid">{testimonials.map((review) => <article className="testimonial-card" key={review.id}>
         {review.rating != null && <span className="testimonial-rating" aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(Math.max(0, Math.min(5, Number(review.rating))))}{'☆'.repeat(5 - Math.max(0, Math.min(5, Number(review.rating))))}</span>}
         <blockquote>“{review.message}”</blockquote>
         <div className="testimonial-author">{review.image && <img src={review.image} alt="" />}
@@ -94,11 +94,11 @@ export default async function Home() {
         </div>
       </article>)}</div></div></section>}
 
-      <section className="values-strip" aria-label="What makes Bhavana special"><article><span>01</span><h3>Our roots</h3><p>Inspired by the joy of sharing Indian sweets and savoury favourites.</p><b>✿</b></article><article><span>02</span><h3>Our promise</h3><p>A warm welcome and something lovely to take home.</p><b>✳</b></article><article><span>03</span><h3>Our people</h3><p>Here to help you find a treat for every kind of moment.</p><b>❋</b></article><article><span>04</span><h3>Our place</h3><p>Your neighbourhood sweet stop in Nerul, Navi Mumbai.</p><b>✦</b></article></section>
+      <section className="values-strip" aria-label="What makes Bangal special"><article><span>01</span><h3>Our roots</h3><p>Inspired by the joy of sharing Indian sweets and savoury favourites.</p><b>✿</b></article><article><span>02</span><h3>Our promise</h3><p>A warm welcome and something lovely to take home.</p><b>✳</b></article><article><span>03</span><h3>Our people</h3><p>Here to help you find a treat for every kind of moment.</p><b>❋</b></article><article><span>04</span><h3>Our place</h3><p>Your neighbourhood sweet stop in Nerul, Navi Mumbai.</p><b>✦</b></article></section>
 
       <section className="visit section-wrap" id="visit">
         <div className="visit-title"><div className="kicker"><span></span> RIGHT AROUND THE CORNER</div><h2>Come by<br />for a <em>little joy.</em></h2></div>
-        <div className="visit-details"><p>We’re right here in Sector 20, Nerul East. Stop in and find a new favourite to take home.</p><div className="visit-address"><span className="map-pin">⌖</span><span><b>Bhavana Sweets &amp; Namakeen</b><small>Shop 2, 3 &amp; 4, Plot B 2, Sector 20,<br />Nerul, Navi Mumbai, Maharashtra 400706</small></span></div><div className="visit-links"><a href="https://www.google.com/maps/search/?api=1&query=Bhavana+Sweets+%26+Namakeen%2C+Sector+20%2C+Nerul%2C+Navi+Mumbai">Get directions <span>↗</span></a><a href="tel:+919004121413">+91 90041 21413 <span>↗</span></a></div></div>
+        <div className="visit-details"><p>We’re right here in Sector 20, Nerul East. Stop in and find a new favourite to take home.</p><div className="visit-address"><span className="map-pin">⌖</span><span><b>Bangal Sweets &amp; Namakeen</b><small>Shop 2, 3 &amp; 4, Plot B 2, Sector 20,<br />Nerul, Navi Mumbai, Maharashtra 400706</small></span></div><div className="visit-links"><a href="https://www.google.com/maps/search/?api=1&query=Bangal+Sweets+%26+Namakeen%2C+Sector+20%2C+Nerul%2C+Navi+Mumbai">Get directions <span>↗</span></a><a href="tel:+919004121413">+91 90041 21413 <span>↗</span></a></div></div>
       </section>
 
       <SiteFooter />

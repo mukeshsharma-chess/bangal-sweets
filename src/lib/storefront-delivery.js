@@ -1,7 +1,7 @@
 const FREE_RADIUS_KM = 2;
 const RATE_PER_KM = 5;
 const MAX_DELIVERY_CHARGE = 20;
-const SHOP_ADDRESS = "Bhavana Sweets & Namakeen, Shop 2, 3 & 4, Plot B 2, Sector 20, Nerul East, Navi Mumbai, Maharashtra 400706, India";
+const SHOP_ADDRESS = "Bangal Sweets & Namakeen, Shop 2, 3 & 4, Plot B 2, Sector 20, Nerul East, Navi Mumbai, Maharashtra 400706, India";
 let cachedShopCoordinates;
 
 function validCoordinates(latitude, longitude) {
@@ -43,8 +43,8 @@ async function geocodeAddress(address) {
 }
 
 async function getShopCoordinates() {
-  if (validCoordinates(process.env.BHAVANA_SHOP_LATITUDE, process.env.BHAVANA_SHOP_LONGITUDE)) {
-    return { latitude: Number(process.env.BHAVANA_SHOP_LATITUDE), longitude: Number(process.env.BHAVANA_SHOP_LONGITUDE) };
+  if (validCoordinates(process.env.BANGAL_SHOP_LATITUDE, process.env.BANGAL_SHOP_LONGITUDE)) {
+    return { latitude: Number(process.env.BANGAL_SHOP_LATITUDE), longitude: Number(process.env.BANGAL_SHOP_LONGITUDE) };
   }
   if (!cachedShopCoordinates) cachedShopCoordinates = geocodeAddress(SHOP_ADDRESS);
   const coordinates = await cachedShopCoordinates;

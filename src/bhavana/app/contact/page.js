@@ -4,27 +4,27 @@ import SiteFooter from '../components/SiteFooter';
 import ContactForm from '../components/ContactForm';
 
 const shopAddress = 'Shop 2, 3 & 4, Plot B 2, Sector 20, Nerul, Navi Mumbai, Maharashtra 400706';
-const mapQuery = encodeURIComponent(`Bhavana Sweets & Namakeen, ${shopAddress}`);
+const mapQuery = encodeURIComponent(`Bangal Sweets & Namakeen, ${shopAddress}`);
 const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
 export const metadata = {
-  title: 'Contact Us | Bhavana Sweets & Namakeen',
-  description: 'Contact Bhavana Sweets & Namakeen or find our shop in Sector 20, Nerul, Navi Mumbai.',
+  title: 'Contact Us | Bangal Sweets & Namakeen',
+  description: 'Contact Bangal Sweets & Namakeen or find our shop in Sector 20, Nerul, Navi Mumbai.',
 };
 
 export default function ContactPage() {
   return <main className="contact-page">
     <SiteHeader activePage="contact" />
 
-    <section className="contact-map-section" aria-label="Find Bhavana Sweets & Namakeen">
+    <section className="contact-map-section" aria-label="Find Bangal Sweets & Namakeen">
       <iframe
         className="contact-map"
-        title="Map showing Bhavana Sweets & Namakeen in Nerul, Navi Mumbai"
+        title="Map showing Bangal Sweets & Namakeen in Nerul, Navi Mumbai"
         src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       />
-      <div className="map-shop-card"><span className="map-shop-icon">⌖</span><div><b>Bhavana Sweets &amp; Namakeen</b><p>{shopAddress}</p></div><Link href={directionsUrl} target="_blank">Open in Maps <span>↗</span></Link></div>
+      <div className="map-shop-card"><span className="map-shop-icon">⌖</span><div><b>Bangal Sweets &amp; Namakeen</b><p>{shopAddress}</p></div><Link href={directionsUrl} target="_blank">Open in Maps <span>↗</span></Link></div>
     </section>
 
     <section className="contact-content section-wrap">

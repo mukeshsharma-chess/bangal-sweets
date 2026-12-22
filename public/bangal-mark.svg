@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bangal Sweets Bengali monogram">
+  <circle cx="32" cy="32" r="31" fill="#a52a3a"/>
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="#f8eedb" stroke-width="1.5"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Noto Serif Bengali, serif" font-size="35" fill="#fff8e9">ব</text>
+  <path d="M32 5.5 34 9l-2 3.5L30 9z" fill="#e7b24e"/>
+</svg>

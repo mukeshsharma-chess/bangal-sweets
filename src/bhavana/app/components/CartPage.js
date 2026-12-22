@@ -108,7 +108,7 @@ export default function CartPage() {
         key: result.keyId,
         amount: result.order.amount,
         currency: result.order.currency,
-        name: 'Bhavana Sweets & Namakeen',
+        name: 'Bangal Sweets & Namakeen',
         description: `${rows.length} ${rows.length === 1 ? 'cart item' : 'cart items'}`,
         order_id: result.order.id,
         prefill: { name: customerAuth.user.name, contact: customerAuth.user.phone },
