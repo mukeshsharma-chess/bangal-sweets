@@ -1,7 +1,11 @@
 
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'node:url';
 import { MongoClient } from "mongodb";
 
-const uri = process.env.MONGODB_URI;
+// This module is evaluated before server.js's body, so load the root env here
+// before reading MONGODB_URI. Existing process environment values take priority.
+dotenv.config({ path: fileURLToPath(new URL('../../../.env', import.meta.url)) });
 
 const options = {
   maxPoolSize: Number(
@@ -20,6 +24,7 @@ const options = {
 const globalForMongo = globalThis;
 
 export function getMongoClient() {
+  const uri = process.env.MONGODB_URI;
   if (!uri) {
     throw new Error("MONGODB_URI is required.");
   }
