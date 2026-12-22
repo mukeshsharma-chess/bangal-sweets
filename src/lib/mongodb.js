@@ -17,7 +17,7 @@ function getMongoConfig() {
 }
 
 export function getMongoClient() {
-  const environment = process.env.NODE_ENV || "development";
+  const environment = process.env.NODE_ENV || "production";
   const mongoConfig = getMongoConfig();
   const uri = process.env[mongoConfig[environment]?.uriEnv || "MONGODB_URI"];
   if (!uri) {
@@ -36,7 +36,7 @@ export function getMongoClient() {
 
 export async function getMongoDatabase() {
   const client = await getMongoClient();
-  const environment = process.env.NODE_ENV || "development";
+  const environment = process.env.NODE_ENV || "production";
   const mongoConfig = getMongoConfig();
   const databaseName = process.env.MONGODB_DB || mongoConfig[environment]?.database;
   return client.db(databaseName || undefined);
