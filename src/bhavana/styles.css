@@ -1550,3 +1550,37 @@
 .bhavana-site .product-reviews .product-review-list {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 }
+
+@media (max-width: 760px) {
+  .bhavana-site .site-header .account-menu-wrap {
+    position: relative;
+  }
+
+  .bhavana-site .site-header .account-dropdown {
+    top: calc(100% + 8px);
+    right: auto;
+    left: 0;
+    width: min(240px, calc(100vw - 32px));
+    z-index: 100;
+    padding: 8px;
+  }
+
+  .bhavana-site .site-header .account-dropdown-user {
+    padding: 12px 12px 14px;
+  }
+
+  .bhavana-site .site-header .account-dropdown > a,
+  .bhavana-site .site-header .account-dropdown > button {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+
+  .bhavana-site .site-header .account-dropdown > a:hover,
+  .bhavana-site .site-header .account-dropdown > button:hover {
+    background: #f5eee2;
+  }
+}

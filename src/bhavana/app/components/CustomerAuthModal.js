@@ -80,7 +80,7 @@ export default function CustomerAuthModal({ onClose, onAuthenticated }) {
         <button className="cart-checkout-button" type="submit" disabled={busy}>{busy ? 'Creating account…' : 'Save name and continue'} <span>↗</span></button>
         <button className="customer-auth-edit" type="button" onClick={() => { setSent(false); setNeedsName(false); setRegistrationToken(''); setCode(''); setError(''); }}>Change mobile number</button>
       </form> : !sent ? <form onSubmit={sendCode}>
-        <label>Mobile number<input type="tel" autoComplete="tel" inputMode="tel" placeholder="+91 98765 43210" value={phone} onChange={(event) => setPhone(event.target.value)} required /></label>
+        <label>Mobile number<input type="tel" autoComplete="tel" inputMode="tel" placeholder="+91 98XXX XXXX" value={phone} onChange={(event) => setPhone(event.target.value)} required /></label>
         <button className="cart-checkout-button" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send OTP'} <span>↗</span></button>
       </form> : <form onSubmit={verifyCode}>
         {testOtp && <p className="customer-auth-test-code">Development OTP <strong>{testOtp}</strong></p>}
