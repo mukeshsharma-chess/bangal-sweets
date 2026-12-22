@@ -48,8 +48,8 @@ export default class fetchApi extends Api {
     VerifyBhavanaPayment(data, token) { return this.storefrontRequest(endpoints.Bhavana.storefront.paymentVerify, "POST", data, token); }
     ReportBhavanaPaymentFailure(data, token) { return this.storefrontRequest(endpoints.Bhavana.storefront.paymentFailure, "POST", data, token, { keepalive: true }); }
 
-    GetBhavanaSweetCategories() { return this.request(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.admin.sweetCategories}`); }
-    GetBhavanaSweets() { return this.request(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.admin.sweets}`); }
+    GetBhavanaSweetCategories() { return this.request(endpoints.Bhavana.admin.sweetCategories); }
+    GetBhavanaSweets() { return this.request(endpoints.Bhavana.admin.sweets); }
     GetBhavanaAdminBanners(category) {
         const query = category ? `?category=${encodeURIComponent(category)}` : "";
         return this.storefrontRequest(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.admin.banners}${query}`, "GET");
@@ -59,12 +59,12 @@ export default class fetchApi extends Api {
         return this.storefrontRequest(url, id ? "PUT" : "POST", data, token);
     }
     DeleteBhavanaBanner(id, token) { return this.storefrontRequest(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.admin.banner(id)}`, "DELETE", undefined, token); }
-    SaveBhavanaSweet(data, token, id) { return this.storefrontRequest(`${endpoints.Bhavana.backendUrl}${id ? endpoints.Bhavana.admin.sweet(id) : endpoints.Bhavana.admin.sweets}`, id ? "PUT" : "POST", data, token); }
-    DeleteBhavanaSweet(id, token) { return this.storefrontRequest(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.admin.sweet(id)}`, "DELETE", undefined, token); }
-    GetBhavanaNamkeenCategories() { return this.request(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.admin.namkeenCategories}`); }
-    GetBhavanaNamkeen() { return this.request(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.admin.namkeen}`); }
-    SaveBhavanaNamkeen(data, token, id) { return this.storefrontRequest(`${endpoints.Bhavana.backendUrl}${id ? endpoints.Bhavana.admin.namkeenItem(id) : endpoints.Bhavana.admin.namkeen}`, id ? "PUT" : "POST", data, token); }
-    DeleteBhavanaNamkeen(id, token) { return this.storefrontRequest(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.admin.namkeenItem(id)}`, "DELETE", undefined, token); }
+    SaveBhavanaSweet(data, token, id) { return this.storefrontRequest(id ? endpoints.Bhavana.admin.sweet(id) : endpoints.Bhavana.admin.sweets, id ? "PUT" : "POST", data, token); }
+    DeleteBhavanaSweet(id, token) { return this.storefrontRequest(endpoints.Bhavana.admin.sweet(id), "DELETE", undefined, token); }
+    GetBhavanaNamkeenCategories() { return this.request(endpoints.Bhavana.admin.namkeenCategories); }
+    GetBhavanaNamkeen() { return this.request(endpoints.Bhavana.admin.namkeen); }
+    SaveBhavanaNamkeen(data, token, id) { return this.storefrontRequest(id ? endpoints.Bhavana.admin.namkeenItem(id) : endpoints.Bhavana.admin.namkeen, id ? "PUT" : "POST", data, token); }
+    DeleteBhavanaNamkeen(id, token) { return this.storefrontRequest(endpoints.Bhavana.admin.namkeenItem(id), "DELETE", undefined, token); }
     UploadBhavanaImage(formData) { return this.request(endpoints.Bhavana.admin.upload, { method: "POST", body: formData }); }
     GetBhavanaAdminTestimonials() { return this.request(`${endpoints.Bhavana.admin.testimonials}?all=true`, { cache: "no-store" }); }
     SaveBhavanaAdminTestimonial(data, id) { return this.storefrontRequest(id ? endpoints.Bhavana.admin.testimonial(id) : endpoints.Bhavana.admin.testimonials, id ? "PUT" : "POST", data); }
