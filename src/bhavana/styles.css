@@ -1545,3 +1545,8 @@
     background: var(--paper);
   }
 }
+
+/* Let a small number of product reviews use the whole available row. */
+.bhavana-site .product-reviews .product-review-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
