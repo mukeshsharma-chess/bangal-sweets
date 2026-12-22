@@ -1,32 +1,78 @@
-import dotenv from 'dotenv';
-dotenv.config({ path: new URL('../../../.env', import.meta.url) });
-import { MongoClient } from 'mongodb';
 
-let clientPromise;
+import { MongoClient } from "mongodb";
+
+const uri = process.env.MONGODB_URI;
+
+const options = {
+  maxPoolSize: Number(
+    process.env.MONGODB_MAX_POOL_SIZE || 10
+  ),
+  minPoolSize: 0,
+  maxIdleTimeMS: 60000,
+  connectTimeoutMS: 10000,
+  serverSelectionTimeoutMS: 10000,
+  waitQueueTimeoutMS: 10000,
+  retryReads: true,
+  retryWrites: true,
+};
+
+// Reuse MongoDB connection within the same Node.js instance
+const globalForMongo = globalThis;
 
 export function getMongoClient() {
-  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is required.');
-  if (!clientPromise) {
-    const client = new MongoClient(process.env.MONGODB_URI, {
-      maxPoolSize: Number(process.env.MONGODB_MAX_POOL_SIZE || 10),
-    });
-    clientPromise = client.connect();
+  if (!uri) {
+    throw new Error("MONGODB_URI is required.");
   }
-  return clientPromise;
+
+  if (!globalForMongo._mongoClientPromise) {
+    const client = new MongoClient(uri, options);
+
+    globalForMongo._mongoClientPromise = client
+      .connect()
+      .then((connectedClient) => {
+        console.log("MongoDB connected successfully.");
+        return connectedClient;
+      })
+      .catch(async (error) => {
+        console.error("MongoDB connection failed:", error);
+
+        // Reset failed connection so the next request can retry
+        globalForMongo._mongoClientPromise = undefined;
+
+        try {
+          await client.close();
+        } catch (closeError) {
+          console.error("MongoDB close error:", closeError);
+        }
+
+        throw error;
+      });
+  }
+
+  return globalForMongo._mongoClientPromise;
 }
 
+// Get database
 export async function getMongoDb() {
   const client = await getMongoClient();
-  return client.db(process.env.MONGODB_DB || undefined);
+
+  return client.db(
+    process.env.MONGODB_DB || undefined
+  );
 }
 
+// Get collection
 export async function getMongoCollection(name) {
-  return (await getMongoDb()).collection(name);
+  const db = await getMongoDb();
+
+  return db.collection(name);
 }
 
+// Database authentication and health check
 const database = {
   async authenticate() {
     const db = await getMongoDb();
+
     await db.command({ ping: 1 });
   },
 };
