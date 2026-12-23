@@ -11,11 +11,12 @@ import namkeenRouter from './routes/namkeen.js';
 import bannersRouter from './routes/banners.js';
 
 const app = express();
-const allowedOrigins = new Set([
-  'http://localhost:3000',
-  'https://bangal-sweets.vercel.app',
-  ...(process.env.FRONTEND_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
-]);
+const allowedOrigins = new Set(
+  (process.env.FRONTEND_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+);
 app.use(cors({
   origin(origin, callback) {
     if (!origin || allowedOrigins.has(origin)) return callback(null, true);
