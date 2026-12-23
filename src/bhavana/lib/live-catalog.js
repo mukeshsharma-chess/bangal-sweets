@@ -43,17 +43,18 @@ export async function getAllLiveProducts(options) {
 
 export async function getLiveProductBySlug(slug) {
   const encodedSlug = encodeURIComponent(slug);
-  const results = await Promise.all(["sweets", "namkeen"].map(async (type) => {
+  for (const type of ["sweets", "namkeen"]) {
     try {
       const response = await fetchBackendApi(`${type}/${encodedSlug}`);
-      if (!response.ok) return null;
+      if (response.status === 404) continue;
+      if (!response.ok) continue;
       const result = await response.json();
-      return result.data ? normalizeProduct(result.data, type) : null;
+      if (result.data) return normalizeProduct(result.data, type);
     } catch {
-      return null;
+      // Try the other catalog when this lookup fails.
     }
-  }));
-  return results.find(Boolean) || null;
+  }
+  return null;
 }
 
 

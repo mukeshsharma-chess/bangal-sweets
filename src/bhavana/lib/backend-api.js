@@ -1,6 +1,16 @@
 const localBackendUrl = "http://localhost:4000";
 
 const retryableStatuses = new Set([502, 503, 504]);
+const retryableNetworkCodes = new Set([
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "EAI_AGAIN",
+  "ETIMEDOUT",
+  "ERR_HTTP2_STREAM_ERROR",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_SOCKET",
+]);
 
 function getBackendBaseUrl() {
   const configuredUrl =
@@ -60,7 +70,7 @@ export async function fetchBackendApi(path, options = {}) {
         statusText: response.statusText,
       });
 
-      if (!response.ok) {
+      if (!response.ok && response.status !== 404) {
         const responseBody = await response
           .clone()
           .text()
@@ -88,6 +98,13 @@ export async function fetchBackendApi(path, options = {}) {
       lastError.endpoint = url;
 
     } catch (error) {
+      const retryableNetworkFailure =
+        retryableNetworkCodes.has(error?.cause?.code) ||
+        error?.name === "AbortError" ||
+        error?.name === "TimeoutError";
+
+      if (!retryableNetworkFailure) throw error;
+
       lastError = error;
 
       console.error("[Backend API] Request failed:", {
