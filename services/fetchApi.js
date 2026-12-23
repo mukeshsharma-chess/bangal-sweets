@@ -30,7 +30,7 @@ export default class fetchApi extends Api {
     GetBhavanaProducts() { return this.request(endpoints.Bhavana.storefront.products, { cache: "no-store" }); }
     GetBhavanaBanners(category) {
         const query = category ? `?category=${encodeURIComponent(category)}` : "";
-        return this.request(`${endpoints.Bhavana.storefront.banners}${query}`, { cache: "no-store" });
+        return this.request(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.storefront.banners}${query}`, { cache: "no-store" });
     }
     GetBhavanaProductReviews(slug, token) { return this.storefrontRequest(endpoints.Bhavana.storefront.productReviews(slug), "GET", undefined, token); }
     SaveBhavanaProductReview(slug, data, token) { return this.storefrontRequest(endpoints.Bhavana.storefront.productReviews(slug), "POST", data, token); }
@@ -52,13 +52,13 @@ export default class fetchApi extends Api {
     GetBhavanaSweets() { return this.request(endpoints.Bhavana.admin.sweets); }
     GetBhavanaAdminBanners(category) {
         const query = category ? `?category=${encodeURIComponent(category)}` : "";
-        return this.storefrontRequest(`${endpoints.Bhavana.admin.banners}${query}`, "GET");
+        return this.storefrontRequest(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.admin.banners}${query}`, "GET");
     }
     SaveBhavanaBanner(data, token, id) {
-        const url = id ? endpoints.Bhavana.admin.banner(id) : endpoints.Bhavana.admin.banners;
+        const url = `${endpoints.Bhavana.backendUrl}${id ? endpoints.Bhavana.admin.banner(id) : endpoints.Bhavana.admin.banners}`;
         return this.storefrontRequest(url, id ? "PUT" : "POST", data, token);
     }
-    DeleteBhavanaBanner(id, token) { return this.storefrontRequest(endpoints.Bhavana.admin.banner(id), "DELETE", undefined, token); }
+    DeleteBhavanaBanner(id, token) { return this.storefrontRequest(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.admin.banner(id)}`, "DELETE", undefined, token); }
     SaveBhavanaSweet(data, token, id) { return this.storefrontRequest(id ? endpoints.Bhavana.admin.sweet(id) : endpoints.Bhavana.admin.sweets, id ? "PUT" : "POST", data, token); }
     DeleteBhavanaSweet(id, token) { return this.storefrontRequest(endpoints.Bhavana.admin.sweet(id), "DELETE", undefined, token); }
     GetBhavanaNamkeenCategories() { return this.request(endpoints.Bhavana.admin.namkeenCategories); }

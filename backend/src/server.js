@@ -11,7 +11,17 @@ import namkeenRouter from './routes/namkeen.js';
 import bannersRouter from './routes/banners.js';
 
 const app = express();
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:3000' }));
+const allowedOrigins = new Set([
+  'http://localhost:3000',
+  'https://bangal-sweets.vercel.app',
+  ...(process.env.FRONTEND_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
+]);
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
+}));
 app.use(express.json({ limit: '2mb' }));
 app.use('/api/health', healthRouter);
 app.use('/api/faqs', faqsRouter);
