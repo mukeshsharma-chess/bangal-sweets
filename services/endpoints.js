@@ -2,9 +2,6 @@
 
 const baseApiUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-const backendUrl = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000").replace(/\/$/, "");
-
-
 export const endpoints = {
 
     AdminReports: {
@@ -42,21 +39,21 @@ export const endpoints = {
 
     Bhavana: {
         storefront: {
-            navigation: `${backendUrl}/api/storefront/navigation`,
-            products: `${backendUrl}/api/storefront/products`,
-            productReviews: (slug) => `${backendUrl}/api/storefront/products/${encodeURIComponent(slug)}/reviews`,
-            banners: `${backendUrl}/api/banners`,
-            sendOtp: `${backendUrl}/api/storefront/auth/send-otp`,
-            verifyOtp: `${backendUrl}/api/storefront/auth/verify-otp`,
-            account: `${backendUrl}/api/storefront/account`,
-            addresses: `${backendUrl}/api/storefront/addresses`,
-            address: (id) => `${backendUrl}/api/storefront/addresses/${encodeURIComponent(id)}`,
-            deliveryQuote: (addressId) => `${backendUrl}/api/storefront/delivery/quote?addressId=${encodeURIComponent(addressId)}`,
-            geocode: (latitude, longitude) => `${backendUrl}/api/storefront/geocode?lat=${encodeURIComponent(latitude)}&lng=${encodeURIComponent(longitude)}`,
-            order: (id) => `${backendUrl}/api/storefront/orders/${encodeURIComponent(id)}`,
-            paymentOrder: `${backendUrl}/api/storefront/payment/order`,
-            paymentVerify: `${backendUrl}/api/storefront/payment/verify`,
-            paymentFailure: `${backendUrl}/api/storefront/payment/failure`,
+            navigation: "/api/storefront/navigation",
+            products: "/api/storefront/products",
+            productReviews: (slug) => `/api/storefront/products/${encodeURIComponent(slug)}/reviews`,
+            banners: "/api/banners",
+            sendOtp: "/api/storefront/auth/send-otp",
+            verifyOtp: "/api/storefront/auth/verify-otp",
+            account: "/api/storefront/account",
+            addresses: "/api/storefront/addresses",
+            address: (id) => `/api/storefront/addresses/${encodeURIComponent(id)}`,
+            deliveryQuote: (addressId) => `/api/storefront/delivery/quote?addressId=${encodeURIComponent(addressId)}`,
+            geocode: (latitude, longitude) => `/api/storefront/geocode?lat=${encodeURIComponent(latitude)}&lng=${encodeURIComponent(longitude)}`,
+            order: (id) => `/api/storefront/orders/${encodeURIComponent(id)}`,
+            paymentOrder: "/api/storefront/payment/order",
+            paymentVerify: "/api/storefront/payment/verify",
+            paymentFailure: "/api/storefront/payment/failure",
         },
         admin: {
             sweets: "/api/sweets",
