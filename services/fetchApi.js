@@ -30,7 +30,7 @@ export default class fetchApi extends Api {
     GetBhavanaProducts() { return this.request(endpoints.Bhavana.storefront.products, { cache: "no-store" }); }
     GetBhavanaBanners(category) {
         const query = category ? `?category=${encodeURIComponent(category)}` : "";
-        return this.request(`${endpoints.Bhavana.backendUrl}${endpoints.Bhavana.storefront.banners}${query}`, { cache: "no-store" });
+        return this.request(`${endpoints.Bhavana.storefront.banners}${query}`, { cache: "no-store" });
     }
     GetBhavanaProductReviews(slug, token) { return this.storefrontRequest(endpoints.Bhavana.storefront.productReviews(slug), "GET", undefined, token); }
     SaveBhavanaProductReview(slug, data, token) { return this.storefrontRequest(endpoints.Bhavana.storefront.productReviews(slug), "POST", data, token); }
