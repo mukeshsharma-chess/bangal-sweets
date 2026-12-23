@@ -1,36 +1,110 @@
 const localBackendUrl = "http://localhost:4000";
 
+const retryableStatuses = new Set([502, 503, 504]);
+
 function getBackendBaseUrl() {
-  const configuredUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+  const configuredUrl =
+    process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
 
-  if (configuredUrl) return configuredUrl.replace(/\/+$/, "");
-  if (process.env.NODE_ENV !== "production") return localBackendUrl;
+  if (configuredUrl) {
+    return configuredUrl.replace(/\/+$/, "");
+  }
 
-  throw new Error("Set NEXT_PUBLIC_API_BASE_URL in the environment variables.");
+  if (process.env.NODE_ENV !== "production") {
+    return localBackendUrl;
+  }
+
+  throw new Error(
+    "Set NEXT_PUBLIC_API_BASE_URL in the environment variables."
+  );
 }
 
 export function backendApiUrl(path) {
   const baseUrl = getBackendBaseUrl();
-  const apiBase = baseUrl.endsWith("/api") ? baseUrl : `${baseUrl}/api`;
-  const apiPath = String(path).replace(/^\/?api\//, "").replace(/^\/+/, "");
+
+  const apiBase = baseUrl.endsWith("/api")
+    ? baseUrl
+    : `${baseUrl}/api`;
+
+  const apiPath = String(path)
+    .replace(/^\/?api\//, "")
+    .replace(/^\/+/, "");
+
   return `${apiBase}/${apiPath}`;
 }
 
 export async function fetchBackendApi(path, options = {}) {
-  const retryableStatuses = new Set([502, 503, 504]);
+  const url = backendApiUrl(path);
+  const maxAttempts = 3;
+
   let lastError;
 
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  console.log("[Backend API] Request URL:", url);
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
-      const response = await fetch(backendApiUrl(path), { cache: 'no-store', ...options });
-      if (!retryableStatuses.has(response.status) || attempt === 2) return response;
-      lastError = new Error(`Backend returned HTTP ${response.status} for /api/${path}.`);
+      console.log(
+        `[Backend API] Attempt ${attempt + 1}/${maxAttempts}:`,
+        url
+      );
+
+      const response = await fetch(url, {
+        cache: "no-store",
+        ...options,
+        signal: options.signal || AbortSignal.timeout(30000),
+      });
+
+      console.log("[Backend API] Response:", {
+        url,
+        status: response.status,
+        statusText: response.statusText,
+      });
+
+      if (!response.ok) {
+        const responseBody = await response
+          .clone()
+          .text()
+          .catch(() => "");
+
+        console.error("[Backend API] Error:", {
+          url,
+          status: response.status,
+          body: responseBody.slice(0, 1000),
+        });
+      }
+
+      if (
+        !retryableStatuses.has(response.status) ||
+        attempt === maxAttempts - 1
+      ) {
+        return response;
+      }
+
+      lastError = new Error(
+        `Backend returned HTTP ${response.status} for ${url}`
+      );
+
+      lastError.status = response.status;
+      lastError.endpoint = url;
+
     } catch (error) {
       lastError = error;
-      if (attempt === 2) throw error;
+
+      console.error("[Backend API] Request failed:", {
+        url,
+        attempt: attempt + 1,
+        message: error.message,
+        cause: error.cause?.code,
+      });
+
+      if (attempt === maxAttempts - 1) {
+        throw error;
+      }
     }
 
-    await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+    await new Promise((resolve) =>
+      setTimeout(resolve, 1000 * (attempt + 1))
+    );
   }
 
   throw lastError;
