@@ -1,6 +1,6 @@
 import { backendApiUrl } from "@/bhavana/lib/backend-api";
 
-function normalizeProduct(product, type) {
+export function normalizeProduct(product, type) {
   const category = type === "sweets" ? "Sweets" : "Namkeen";
   return {
     ...product,
@@ -16,19 +16,28 @@ function normalizeProduct(product, type) {
   };
 }
 
-export async function getLiveProducts(type) {
+export async function getLiveProducts(type, { strict = false } = {}) {
   try {
     const response = await fetch(backendApiUrl(type), { cache: "no-store" });
-    if (!response.ok) return [];
+    if (!response.ok) {
+      const error = new Error(`Backend returned HTTP ${response.status} for /api/${type}.`);
+      error.status = response.status;
+      throw error;
+    }
     const result = await response.json();
-    return (Array.isArray(result.data) ? result.data : []).map((product) => normalizeProduct(product, type));
-  } catch {
+    if (!Array.isArray(result.data)) throw new Error(`Backend response for /api/${type} did not contain a data array.`);
+    return result.data.map((product) => normalizeProduct(product, type));
+  } catch (error) {
+    if (strict) {
+      if (!error.endpoint) error.endpoint = `/api/${type}`;
+      throw error;
+    }
     return [];
   }
 }
 
-export async function getAllLiveProducts() {
-  const [sweets, namkeen] = await Promise.all([getLiveProducts("sweets"), getLiveProducts("namkeen")]);
+export async function getAllLiveProducts(options) {
+  const [sweets, namkeen] = await Promise.all([getLiveProducts("sweets", options), getLiveProducts("namkeen", options)]);
   return [...sweets, ...namkeen];
 }
 
