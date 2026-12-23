@@ -1,4 +1,4 @@
-import { backendApiUrl } from "@/bhavana/lib/backend-api";
+import { fetchBackendApi } from "@/bhavana/lib/backend-api";
 
 export function normalizeProduct(product, type) {
   const category = type === "sweets" ? "Sweets" : "Namkeen";
@@ -18,7 +18,7 @@ export function normalizeProduct(product, type) {
 
 export async function getLiveProducts(type, { strict = false } = {}) {
   try {
-    const response = await fetch(backendApiUrl(type), { cache: "no-store" });
+    const response = await fetchBackendApi(type);
     if (!response.ok) {
       const error = new Error(`Backend returned HTTP ${response.status} for /api/${type}.`);
       error.status = response.status;
@@ -45,7 +45,7 @@ export async function getLiveProductBySlug(slug) {
   const encodedSlug = encodeURIComponent(slug);
   const results = await Promise.all(["sweets", "namkeen"].map(async (type) => {
     try {
-      const response = await fetch(backendApiUrl(`${type}/${encodedSlug}`), { cache: "no-store" });
+      const response = await fetchBackendApi(`${type}/${encodedSlug}`);
       if (!response.ok) return null;
       const result = await response.json();
       return result.data ? normalizeProduct(result.data, type) : null;

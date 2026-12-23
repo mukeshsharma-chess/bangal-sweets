@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import { getLiveProducts } from '@/bhavana/lib/live-catalog';
-import { backendApiUrl } from '@/bhavana/lib/backend-api';
+import { fetchBackendApi } from '@/bhavana/lib/backend-api';
 
 export const dynamic = 'force-dynamic';
 
 async function getCategories(type) {
   const endpoint = `/api/${type}/categories`;
-  const response = await fetch(backendApiUrl(`${type}/categories`), { cache: 'no-store' });
+  const response = await fetchBackendApi(`${type}/categories`);
   if (!response.ok) {
     const error = new Error(`Backend returned HTTP ${response.status} for ${endpoint}.`);
     error.status = response.status;
