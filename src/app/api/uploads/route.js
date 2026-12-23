@@ -7,12 +7,6 @@ import path from "path";
 import { Readable } from "stream";
 import { verifyAdminAuth } from "@/authentication/auth";
 
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
-
 async function toNodeRequest(req) {
   const arrayBuffer = await req.arrayBuffer();
   const buffer = Buffer.from(arrayBuffer);
